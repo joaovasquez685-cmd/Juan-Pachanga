@@ -1,0 +1,1 @@
+Guarda tu logo aqui como logo.png y en js/app.js escribe: const LOGO_ARCHIVO="img/logo.png";

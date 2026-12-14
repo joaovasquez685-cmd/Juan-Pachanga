@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juan Pachanga · Reservas</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>JUAN <span>PACHANGA</span></h1>
+    <p class="sub">Elige tu mesa y tu parqueadero directamente en el plano.</p>
+  </header>
+
+  <div class="bar">
+    <div class="fld">
+      <label for="fecha">Fecha de la reserva</label>
+      <input type="date" id="fecha">
+    </div>
+    <div class="fld">
+      <label for="goMesa">Ir a la mesa n.º</label>
+      <input type="number" id="goMesa" min="1" inputmode="numeric" placeholder="Ej: 45">
+    </div>
+    <button id="btnAdmin" class="alt">Modo administrador</button>
+  </div>
+
+  <div id="stats" class="stats"></div>
+
+  <div class="adm">
+    <button id="addMesa">+ Añadir mesa</button>
+    <button id="addPark">+ Añadir parqueadero</button>
+    <button id="addZ">+ Añadir recuadro</button>
+    <button id="reset" class="alt">Restablecer plano original</button>
+  </div>
+
+  <div class="adm logo-box">
+    <div class="logo-row">
+      <b>Logo de fondo</b>
+      <label class="filebtn">Subir logo<input type="file" id="logoF" accept="image/*" hidden></label>
+      <button id="logoM">Mover / agrandar logo</button>
+      <button id="logoR" title="Rotar">Rotar</button>
+      <button class="del" id="logoX">Quitar logo</button>
+    </div>
+    <div class="row">
+      <div>
+        <label for="logoO">Opacidad: <b id="logoOpVal">25</b>%</label>
+        <input type="range" id="logoO" min="0" max="100" value="25">
+      </div>
+      <div>
+        <label for="wa">WhatsApp del negocio (con 57, sin espacios)</label>
+        <input type="text" id="wa" inputmode="numeric" placeholder="573001234567">
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="logoMesa"> Poner el logo dentro de cada mesa</label>
+    <div id="logoPreview">Aún no has subido un logo</div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--free)"></i>Disponible</span>
+    <span><i style="background:var(--busy)"></i>Reservado</span>
+    <span><i style="background:var(--sel)"></i>Seleccionado</span>
+    <span class="zoom">
+      <button id="zOut" class="alt" aria-label="Alejar">−</button>
+      <button id="zFit" class="alt">Ajustar</button>
+      <button id="zIn" class="alt" aria-label="Acercar">+</button>
+    </span>
+  </div>
+
+  <div id="planWrap">
+    <div id="plan">
+      <div id="logo"><div id="logoImg"></div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel">
+    <h2>Tu reserva</h2>
+    <p class="sub">Toca una mesa verde del plano para ver su capacidad y reservarla. También puedes escribir el número de mesa arriba.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Reservas de la fecha</h2>
+    <ul id="lista"></ul>
+  </div>
+</div>
+
+<div id="conf" class="conf">
+  <div id="cfBox" class="cfbox"></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

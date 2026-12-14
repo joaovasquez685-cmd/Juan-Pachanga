@@ -1,0 +1,47 @@
+JUAN PACHANGA - Reservas
+
+Carpetas:
+  index.html      -> estructura de la pagina (abrelo en el navegador)
+  css/styles.css  -> colores y diseno
+  js/app.js       -> logica: plano, reservas, WhatsApp
+  img/            -> pon aqui tu logo (logo.png)
+
+Plano: trae solo 2 areas separadas (ÁREA DE MESAS arriba y ÁREA DE PARQUEADERO abajo), sin mesas ni parqueaderos.
+El boton "+ Áreas de mesas y parqueadero" las vuelve a poner si las borras.
+Todo lo demas empieza VACIO. Tu eliges todo en modo administrador: + Añadir mesa,
++ Añadir parqueadero (horizontal) y + Añadir recuadro (pista, DJ, barra, entrada, etc.).
+Todo se puede mover, redimensionar, girar (barra de Giro o boton Girar 90) y borrar.
+El recuadro tiene varios estilos (cuadricula, liso, pista, escenario, barra...).
+"Vaciar plano" borra todo; "Alto del plano" alarga o acorta el plano.
+WhatsApp: al terminar la reserva (despues de decir si quiere parqueadero) se abre WhatsApp
+con el mensaje listo para el negocio; el cliente solo toca Enviar.
+Para que funcione en TODOS los celulares hay que poner el numero en WA_NEGOCIO (js/app.js).
+El campo del modo administrador solo guarda el numero en ese navegador.
+
+GUARDAR TU PLANO (modo administrador > "Mi plano"):
+  Publicar plano   -> descarga plano.js. Reemplaza js/plano.js con ese archivo y sube la pagina:
+                      asi TODOS los clientes ven tu plano (no incluye reservas).
+  Descargar copia  -> respaldo .json de tu plano y reservas.
+  Cargar copia     -> carga un .json (o un plano.js) en este navegador.
+  Recuperar plano anterior -> trae el plano de la version anterior si estaba en este navegador.
+  Ver plano publicado -> vuelve a mostrar el plano de js/plano.js.
+Para recuperar el plano de otro navegador: en la pagina vieja pulsa F12 > Consola y escribe
+  copy(localStorage.getItem('jp_data_v12'))
+pega el resultado en un archivo plano.json y usa "Cargar copia".
+
+Zoom: botones - / Ajustar / + encima del plano. En el celular se abre ya ampliado.
+Buscar: escribe el numero de mesa en "Ir a la mesa".
+
+Configuracion (arriba de js/app.js):
+  WA_NEGOCIO   -> numero de WhatsApp con el 57, sin espacios. Ej: "573001234567"
+  LOGO_ARCHIVO -> logo para todos los clientes. Ej: "img/logo.png"
+  ADMIN_PIN    -> clave del modo administrador (por defecto 1234, cambiala)
+
+Modo administrador: mover/girar mesas, zonas y parqueaderos, cambiar capacidad,
+cancelar reservas, vaciar el plano.
+
+IMPORTANTE: las reservas y el plano se guardan en el navegador de cada persona
+(localStorage). Dos clientes en celulares distintos NO ven las reservas del otro,
+asi que se podria reservar la misma mesa dos veces. Para un uso real hace falta
+guardar las reservas en un servidor (por ejemplo Firebase). La clave del admin
+tampoco es seguridad real: cualquiera que vea js/app.js la puede leer.
